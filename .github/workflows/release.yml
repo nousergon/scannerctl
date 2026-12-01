@@ -120,7 +120,7 @@ jobs:
         with:
           path: release
           merge-multiple: true
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
       - name: Sign every bundle and checksum
         run: for artifact in release/*; do cosign sign-blob --yes --bundle "$artifact.sigstore.json" "$artifact"; done
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
@@ -160,7 +160,7 @@ jobs:
           tags: |
             ghcr.io/nousergon/scannerctl:${{ github.ref_name }}
             ghcr.io/nousergon/scannerctl:latest
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
       - name: Sign OCI index
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
