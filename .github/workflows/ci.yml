@@ -18,6 +18,8 @@ jobs:
   tests:
     name: tests (py${{ matrix.python }})
     runs-on: ubuntu-latest
+    outputs:
+      percent: ${{ steps.coverage.outputs.percent }}
     strategy:
       fail-fast: false
       matrix:
@@ -30,6 +32,10 @@ jobs:
           cache: pip
       - run: python -m pip install --disable-pip-version-check -e '.[dev]'
       - run: python -m pytest -q
+      - name: Read the coverage percentage
+        id: coverage
+        if: github.event_name == 'push' && matrix.python == '3.13'
+        run: echo "percent=$(python -m coverage report --format=total --precision=2)" >> "$GITHUB_OUTPUT"
       - if: matrix.python == '3.13'
         run: python -m ruff check .
       # Strict typing, BLOCKING (alpha-engine-config-I12607). Errors recorded in
@@ -84,6 +90,19 @@ jobs:
           fi
       - if: matrix.python == '3.13'
         run: git diff --check
+
+  badge:
+    name: coverage badge
+    needs: tests
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write  # one file on the badges branch
+    steps:
+      - uses: nousergon/nousergon-lib/.github/actions/coverage-badge@aba4b0295e5fc81f17a2ab02443ceadb692e6b17
+        with:
+          percent: ${{ needs.tests.outputs.percent }}
 
   contract:
     name: release contract

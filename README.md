@@ -1,7 +1,7 @@
 # scannerctl
 
 [![CI](https://github.com/nousergon/scannerctl/actions/workflows/ci.yml/badge.svg)](https://github.com/nousergon/scannerctl/actions/workflows/ci.yml)
-[![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnousergon%2Fscannerctl%2Fbadges%2Fcoverage.json)](https://github.com/nousergon/scannerctl/actions/workflows/coverage-badge.yml)
+[![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnousergon%2Fscannerctl%2Fbadges%2Fcoverage.json)](https://github.com/nousergon/scannerctl/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/nousergon/scannerctl/actions/workflows/codeql.yml/badge.svg)](https://github.com/nousergon/scannerctl/actions/workflows/codeql.yml)
 [![License](https://img.shields.io/github/license/nousergon/scannerctl)](LICENSE)
 
