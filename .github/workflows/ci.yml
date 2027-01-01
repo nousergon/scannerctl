@@ -100,7 +100,7 @@ jobs:
     permissions:
       contents: write  # one file on the badges branch
     steps:
-      - uses: nousergon/nousergon-lib/.github/actions/coverage-badge@aba4b0295e5fc81f17a2ab02443ceadb692e6b17
+      - uses: nousergon/nousergon-lib/.github/actions/coverage-badge@356dd82e5c3acad5eae9001404a4cda9443caeeb
         with:
           percent: ${{ needs.tests.outputs.percent }}
 
